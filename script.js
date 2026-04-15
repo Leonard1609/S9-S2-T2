@@ -1,28 +1,47 @@
-// Función para agregar una nueva tarea a la lista
 function agregarTarea() {
-    // Obtenemos el valor del input y el elemento de la lista (ul)
     let tareaInput = document.getElementById("tarea");
     let listaTareas = document.getElementById("lista");
     let textoTarea = tareaInput.value;
 
-    // Validamos que el campo no esté vacío
     if (textoTarea.trim() === "") {
         alert("Por favor, escribe una tarea.");
         return;
     }
 
-    // Creamos el elemento de la lista (li) [cite: 41]
+    // Crear el elemento de la lista
     let li = document.createElement("li");
-    li.textContent = textoTarea;
+    
+    // Contenedor para el texto (para que no se borre al editar)
+    let span = document.createElement("span");
+    span.textContent = textoTarea;
+    li.appendChild(span);
 
-    // Agregamos la funcionalidad para eliminar la tarea al hacer clic [cite: 38, 41]
-    li.onclick = function() {
-        this.remove(); // [cite: 41]
+    // --- BOTÓN ELIMINAR ---
+    let btnEliminar = document.createElement("button");
+    btnEliminar.textContent = "Borrar";
+    btnEliminar.className = "btn-borrar";
+    btnEliminar.onclick = function() {
+        li.remove();
     };
 
-    // Añadimos el nuevo elemento a la lista en el HTML
+    // --- BOTÓN ACTUALIZAR ---
+    let btnActualizar = document.createElement("button");
+    btnActualizar.textContent = "Actualizar";
+    btnActualizar.className = "btn-update";
+    btnActualizar.onclick = function() {
+        let nuevoTexto = prompt("Edita tu tarea:", span.textContent);
+        if (nuevoTexto !== null && nuevoTexto.trim() !== "") {
+            span.textContent = nuevoTexto;
+        }
+    };
+
+    // Agregar botones al li
+    li.appendChild(btnActualizar);
+    li.appendChild(btnEliminar);
+
+    // Añadir a la lista
     listaTareas.appendChild(li);
 
-    // Limpiamos el input para la siguiente tarea
+    // Limpiar input
     tareaInput.value = "";
 }

@@ -1,15 +1,44 @@
 body {
-    font-family: Arial;
+    font-family: Arial, sans-serif;
     text-align: center;
+    padding: 20px;
 }
 
-input {
-    padding: 10px;
+.input-container {
+    margin-bottom: 20px;
 }
 
+ol {
+    display: inline-block;
+    text-align: left; /* Los números a la izquierda */
+    width: 100%;
+    max-width: 500px;
+}
+
+li {
+    margin-bottom: 10px;
+    padding: 8px;
+    border-bottom: 1px solid #ddd;
+    display: list-item; /* Mantiene el número del <ol> */
+}
+
+/* Estilo para que los botones se vayan a la derecha */
 button {
-    padding: 10px;
-    background-color: gray;
-    color: white;
+    margin-left: 10px;
+    padding: 5px 10px;
+    cursor: pointer;
 }
 
+.btn-borrar {
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    border-radius: 4px;
+}
+
+.btn-update {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+}
